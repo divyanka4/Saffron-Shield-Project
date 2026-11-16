@@ -1,0 +1,18 @@
+{
+  "chat_databricks_reply": "ready",
+  "chat_openai_reply": "ready",
+  "waiting_facts": [
+    {
+      "doc_name": "02_Waiting_Periods_Individual_Plans.md",
+      "plan_family": "individual",
+      "initial_waiting_days": 30,
+      "ped_waiting_months": 36
+    },
+    {
+      "doc_name": "03_Waiting_Periods_Group_Plans.md",
+      "plan_family": "group",
+      "initial_waiting_days": 0,
+      "ped_waiting_months": 12
+    }
+  ]
+}

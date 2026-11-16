@@ -1,0 +1,29 @@
+{
+  "evaluation": {
+    "source": {
+      "name": "highest_rejection_rate",
+      "display": "highest_rejection_rate",
+      "aggregation": "AGGREGATION_UNSPECIFIED"
+    },
+    "comparison_operator": "GREATER_THAN",
+    "threshold": {
+      "value": {
+        "double_value": 0.18
+      }
+    },
+    "empty_result_state": "ERROR",
+    "notification": {}
+  },
+  "schedule": {
+    "quartz_cron_schedule": "18 0 12 * * ?",
+    "timezone_id": "Asia/Calcutta"
+  },
+  "query_lines": [
+    "-- R7 Alert: Get the highest plan rejection rate for the week of 2026-06-22 and check if it exceeds 0.18",
+    "SELECT",
+    "  MAX(rejection_rate) AS highest_rejection_rate",
+    "FROM claims.analytics.weekly_rejection_rate",
+    "WHERE week_start = DATE '2026-06-22'",
+    "HAVING MAX(rejection_rate) > 0.18"
+  ]
+}

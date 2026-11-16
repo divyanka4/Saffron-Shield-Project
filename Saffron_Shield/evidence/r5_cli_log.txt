@@ -1,0 +1,39 @@
+﻿**********************
+Windows PowerShell transcript start
+Start time: 20261112161157
+Username: DIVYA-PAL\Asus
+RunAs User: DIVYA-PAL\Asus
+Configuration Name: 
+Machine: DIVYA-PAL (Microsoft Windows NT 10.0.26200.0)
+Host Application: C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe
+Process ID: 4172
+PSVersion: 5.1.26100.9711
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.9711
+BuildVersion: 10.0.26100.9711
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+Transcript started, output file is C:\Users\Asus\Desktop\SaffronShield\evidence\cli\r5_cli_log.txt
+PS C:\Users\Asus> databricks catalogs list --profile saffron
+
+PS C:\Users\Asus> databricks fs mkdirs dbfs:/Volumes/claims/raw/landing/cli_check/ --profile saffron
+
+PS C:\Users\Asus> "R5 CLI evidence upload test" | Out-File -Encoding utf8 test_cli.txt
+PS C:\Users\Asus> Write-Output "===== COPY FILE TO VOLUME ====="
+===== COPY FILE TO VOLUME =====
+PS C:\Users\Asus> databricks fs cp test_cli.txt dbfs:/Volumes/claims/raw/landing/cli_check/cli_test.txt --profile saffron
+
+PS C:\Users\Asus> databricks fs ls dbfs:/Volumes/claims/raw/landing/cli_check/ --profile saffron
+
+PS C:\Users\Asus> databricks jobs get-run 1014145833468113 --profile saffron
+
+PS C:\Users\Asus> databricks jobs get-run 705022029631413 --profile saffron
+
+PS C:\Users\Asus> Stop-Transcript
+**********************
+Windows PowerShell transcript end
+End time: 20261112161514
+**********************
