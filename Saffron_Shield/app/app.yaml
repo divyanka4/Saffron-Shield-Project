@@ -1,0 +1,16 @@
+# Databricks App configuration for the adjuster chat page.
+# SERVING_ENDPOINT is resolved from the app's resource with the key
+# 'serving-endpoint' (the model serving endpoint the app may query).
+command:
+  - gunicorn
+  - app:app
+  - --bind
+  - 0.0.0.0:8000
+  - --workers
+  - '4'
+  - --timeout
+  - '600'
+
+env:
+  - name: SERVING_ENDPOINT
+    valueFrom: serving-endpoint

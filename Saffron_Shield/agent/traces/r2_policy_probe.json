@@ -1,0 +1,15 @@
+{
+  "trace_id": "tr-0af4975e25fb7af2d7fca99ec953ba85",
+  "tool_calls": [
+    {
+      "name": "claims_genai_search_policy",
+      "args": {
+        "query": "pre-existing disease waiting period corporate group plan"
+      }
+    }
+  ],
+  "final_answer": "The pre-existing disease (PED) waiting period for a corporate group plan is 12 months of continuous cover, counted from the first policy start date with Saffron Shield in completed months, as stated in chunk_id \"03_Waiting_Periods_Group_Plans.md#pre-existing-disease-waiting-period\".",
+  "cited_chunk_ids": [
+    "03_Waiting_Periods_Group_Plans.md#pre-existing-disease-waiting-period"
+  ]
+}

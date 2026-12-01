@@ -4,6 +4,7 @@ dist/
 __pycache__/
 *.egg-info
 .venv/
+agent_traces/
 scratch/**
 !scratch/README.md
 **/explorations/**

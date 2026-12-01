@@ -1,0 +1,30 @@
+{
+  "transport": "uc-function",
+  "endpoint": "Databricks managed MCP: Unity Catalog functions MCP server (workspace MCP surface), access governed by Unity Catalog permissions on the functions",
+  "tools": [
+    {
+      "name": "lookup_claim",
+      "uc_function": "claims.genai.lookup_claim",
+      "description": "Claim facts for one claim exactly as stored in claims.gold.claims_enriched plus days_since_policy_start; input is a claim id such as CLM-10042; makes no payout decision.",
+      "comment": "@tool(name=lookup_claim, description=Claim facts for one claim exactly as stored in claims.gold.claims_enriched plus days_since_policy_start; input is a claim id such as CLM-10042; makes no payout decision.) Claim facts for one claim, exactly as stored in claims.gold.claims_enriched, plus days_since_policy_start. No payout decision."
+    },
+    {
+      "name": "plan_at",
+      "uc_function": "claims.genai.plan_at",
+      "description": "The policy version valid on the given date with its plan terms from claims.raw.plans; inputs are a member id and the admission date.",
+      "comment": "@tool(name=plan_at, description=The policy version valid on the given date with its plan terms from claims.raw.plans; inputs are a member id and the admission date.) The policy version valid on the date (valid_from <= date < valid_to, by date) with its plan terms from claims.raw.plans."
+    },
+    {
+      "name": "search_policy",
+      "uc_function": "claims.genai.search_policy",
+      "description": "Hybrid keyword-plus-vector search of the Saffron Shield policy binder index claims.genai.policy_chunks_idx; input is a plain question about policy rules; returns at most 5 chunks best first with their chunk ids.",
+      "comment": "@tool(name=search_policy, description=Hybrid keyword-plus-vector search of the Saffron Shield policy binder index claims.genai.policy_chunks_idx; input is a plain question about policy rules; returns at most 5 chunks best first with their chunk ids.) Hybrid keyword-plus-vector search of the Saffron Shield policy binder index claims.genai.policy_chunks_idx. Returns at most 5 chunks, best first."
+    },
+    {
+      "name": "compute_payable",
+      "uc_function": "claims.genai.compute_payable",
+      "description": "Deterministic claim adjudication by the Saffron Shield rules covering waiting periods, room-rent cap deduction and network co-pay; inputs are plan code, pre-existing flag, tenure months, days since policy start, network at admission, room rent per day and billed amount; returns a JSON string verdict; pure SQL, never calls a model.",
+      "comment": "@tool(name=compute_payable, description=Deterministic claim adjudication by the Saffron Shield rules covering waiting periods, room-rent cap deduction and network co-pay; inputs are plan code, pre-existing flag, tenure months, days since policy start, network at admission, room rent per day and billed amount; returns a JSON string verdict; pure SQL, never calls a model.) Deterministic claim adjudication by the Saffron Shield rules: waiting periods, room-rent cap deduction, network co-pay, payable amount. Pure SQL, never calls a model. Returns a JSON string verdict."
+    }
+  ]
+}

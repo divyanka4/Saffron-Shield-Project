@@ -1,0 +1,55 @@
+{
+  "mode": "in_process",
+  "mode_reason": "{\"error_code\": \"BAD_REQUEST\", \"message\": \"Encountered an unexpected error while evaluating the model. Verify that the input is compatible with the model for inference. Error 'model_serving_user_creden",
+  "app": {
+    "name": "claims-agent-chat",
+    "url": "https://claims-agent-chat-7474649101451174.aws.databricksapps.com",
+    "state": "RUNNING",
+    "service_principal_name": "app-3r4zy8 claims-agent-chat",
+    "source": {
+      "code": "app/app.py",
+      "config": "app/app.yaml"
+    }
+  },
+  "config": {
+    "env_var": "SERVING_ENDPOINT",
+    "valueFrom": "serving-endpoint",
+    "resource_key": "serving-endpoint",
+    "resource": {
+      "type": "serving_endpoint",
+      "endpoint": "claims-agent",
+      "permission": "CAN_QUERY"
+    }
+  },
+  "endpoint": {
+    "name": "claims-agent",
+    "ready": "READY",
+    "app_sp_permission": [
+      "CAN_QUERY"
+    ],
+    "verified": true
+  },
+  "grants": {
+    "uc_functions": {
+      "claims.genai.lookup_claim": "EXECUTE",
+      "claims.genai.plan_at": "EXECUTE",
+      "claims.genai.search_policy": "EXECUTE",
+      "claims.genai.compute_payable": "EXECUTE"
+    },
+    "catalog_schema": {
+      "claims": "USE_CATALOG",
+      "claims.genai": "USE_SCHEMA"
+    }
+  },
+  "smoke_test": {
+    "via": "in_process",
+    "question": "What's the status of claim CLM-10042?",
+    "answer": "The status of claim CLM-10042 is approved.",
+    "passed": true
+  },
+  "screenshots": {
+    "app": "evidence/screenshots/r8_app.png",
+    "demo": "evidence/r8_demo.gif",
+    "note": "captured from the live app URL in the browser (Databricks OAuth login)"
+  }
+}

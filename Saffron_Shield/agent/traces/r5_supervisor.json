@@ -1,0 +1,81 @@
+{
+  "trace_id": "tr-1cbb878aba99ed1a88c8ce9cf42a0fb6",
+  "question": "Decide the payout for claim CLM-20003. Use the data specialist for the facts, the policy specialist for the rules on room rent capping and waiting periods, the adjudication specialist for the verdict, and have plain code verify the final verdict.",
+  "tool_calls": [
+    {
+      "name": "data_specialist",
+      "args": {
+        "claim_id": "CLM-20003"
+      }
+    },
+    {
+      "name": "claims_genai_lookup_claim",
+      "args": {
+        "claim_id": "CLM-20003"
+      }
+    },
+    {
+      "name": "claims_genai_plan_at",
+      "args": {
+        "member_id": "MEM-0493",
+        "as_of_date": "2026-01-20"
+      }
+    },
+    {
+      "name": "policy_specialist",
+      "args": {
+        "topic": "room rent capping"
+      }
+    },
+    {
+      "name": "claims_genai_search_policy",
+      "args": {
+        "query": "room rent capping"
+      }
+    },
+    {
+      "name": "policy_specialist",
+      "args": {
+        "topic": "waiting periods"
+      }
+    },
+    {
+      "name": "claims_genai_search_policy",
+      "args": {
+        "query": "waiting periods"
+      }
+    },
+    {
+      "name": "adjudication_specialist",
+      "args": {
+        "facts": "plan_code_at_admission: SILVER_IND, is_pre_existing: False, policy_tenure_months: 19, days_since_policy_start: 598, is_network_at_admission: True, room_rent_per_day: 5000, billed_amount: 240000.0"
+      }
+    },
+    {
+      "name": "claims_genai_compute_payable",
+      "args": {
+        "plan_code": "SILVER_IND",
+        "is_pre_existing": false,
+        "policy_tenure_months": 19,
+        "days_since_policy_start": 598,
+        "is_network_at_admission": true,
+        "room_rent_per_day": 5000,
+        "billed_amount": 240000.0
+      }
+    }
+  ],
+  "final_answer": "The verdict is PAYABLE_WITH_DEDUCTION, reason_code: PAYABLE_WITH_DEDUCTION, payable amount: 144000.0, chunk ids: 03_Waiting_Periods_Group_Plans.md#how-the-waiting-period-is-checked, 02_Waiting_Periods_Individual_Plans.md#initial-waiting-period, 03_Waiting_Periods_Group_Plans.md#initial-waiting-period, 02_Waiting_Periods_Individual_Plans.md#how-the-waiting-period-is-checked, 02_Waiting_Periods_Individual_Plans.md#overview. The verdict has been verified by plain code re-computation.",
+  "cited_chunk_ids": [
+    "03_Waiting_Periods_Group_Plans.md#how-the-waiting-period-is-checked",
+    "02_Waiting_Periods_Individual_Plans.md#initial-waiting-period",
+    "03_Waiting_Periods_Group_Plans.md#initial-waiting-period",
+    "02_Waiting_Periods_Individual_Plans.md#how-the-waiting-period-is-checked",
+    "02_Waiting_Periods_Individual_Plans.md#overview"
+  ],
+  "verification": {
+    "method": "plain-code re-computation of compute_payable from claims.gold.claims_enriched and claims.raw.plans",
+    "verified": true,
+    "reason_code": "PAYABLE_WITH_DEDUCTION",
+    "payable_amount": 144000.0
+  }
+}

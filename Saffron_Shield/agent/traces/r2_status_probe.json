@@ -1,0 +1,13 @@
+{
+  "trace_id": "tr-1141aa7226244a5f8b12d64cc70a408b",
+  "tool_calls": [
+    {
+      "name": "claims_genai_lookup_claim",
+      "args": {
+        "claim_id": "CLM-10042"
+      }
+    }
+  ],
+  "final_answer": "The status of claim CLM-10042 is approved.",
+  "cited_chunk_ids": []
+}

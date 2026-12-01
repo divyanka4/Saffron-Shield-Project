@@ -1,0 +1,54 @@
+{
+  "backend": "lakebase",
+  "user_id": "adjuster.demo@saffronshield.example",
+  "sessions": [
+    {
+      "session": 1,
+      "thread_id": "memory-session-1",
+      "turns": [
+        {
+          "turn": 1,
+          "question": "I am reviewing claim CLM-10556. What is its status?",
+          "answer": "The status of claim CLM-10556 is \"settled\".",
+          "tool_calls": [
+            "claims_genai_lookup_claim"
+          ],
+          "thread_messages_before": 0
+        },
+        {
+          "turn": 2,
+          "question": "Save a note on this claim: the hospital billing desk gave me reference ADJ-2219 and promised the final bill within 5 days.",
+          "answer": "The note has been saved for claim CLM-10556. If you need to recall it, I can help you with that.",
+          "tool_calls": [
+            "save_note"
+          ],
+          "thread_messages_before": 2
+        },
+        {
+          "turn": 3,
+          "question": "Which claim did I just save a note on?",
+          "answer": "You saved a note on claim CLM-10556. The note mentions that the hospital billing desk gave you reference ADJ-2219 and promised the final bill within 5 days.",
+          "tool_calls": [
+            "recall_notes"
+          ],
+          "thread_messages_before": 4
+        }
+      ]
+    },
+    {
+      "session": 2,
+      "thread_id": "memory-session-2",
+      "turns": [
+        {
+          "turn": 1,
+          "question": "What reference did the hospital billing desk give me for claim CLM-10556?",
+          "answer": "The hospital billing desk gave you reference ADJ-2219 for claim CLM-10556 and promised the final bill within 5 days.",
+          "tool_calls": [
+            "recall_notes"
+          ],
+          "thread_messages_before": 0
+        }
+      ]
+    }
+  ]
+}

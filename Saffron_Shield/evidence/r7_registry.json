@@ -1,0 +1,27 @@
+{
+  "mode": "uc",
+  "model": "claims.genai.claims_agent",
+  "versions": [
+    {
+      "version": "11",
+      "system_prompt": "agent/prompts/system_v1.md",
+      "system_prompt_sha": "969a94f73aa5",
+      "model_code_sha": "73a8e810deac",
+      "run_id": "92bad4a0c15a4b399169783b648aed79"
+    },
+    {
+      "version": "12",
+      "system_prompt": "agent/prompts/system_v2.md",
+      "system_prompt_sha": "2cca4858f031",
+      "model_code_sha": "73a8e810deac",
+      "run_id": "d6ab23d56b3645ed90bb2ee36bc4ee35"
+    }
+  ],
+  "alias": {
+    "champion": "12"
+  },
+  "endpoint": {
+    "name": "claims-agent",
+    "state": "READY"
+  }
+}
